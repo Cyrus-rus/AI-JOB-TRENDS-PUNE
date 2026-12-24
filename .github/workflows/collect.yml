@@ -1,0 +1,38 @@
+name: Collect jobs
+
+on:
+  schedule:
+    - cron: "30 2 * * *"     # every day at 8:00 AM India time
+  workflow_dispatch:         # adds a "Run workflow" button for testing
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install requests pandas python-dotenv
+
+      - name: Collect jobs
+        run: python collector.py
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+
+      - name: Save the updated database
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add jobs.db
+          git commit -m "Daily data update" || echo "Nothing new to save"
+          git push
