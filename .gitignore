@@ -1,0 +1,10 @@
+key.env
+.env
+venv/
+__pycache__/
+*.pyc
+eda_charts/
+ai_charts/
+ai_jobs.csv
+ai_jobs_filtered*.csv
+jobs_old.db
