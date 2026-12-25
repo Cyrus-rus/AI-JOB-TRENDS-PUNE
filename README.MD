@@ -86,4 +86,4 @@ Job data from the [Adzuna API](https://developer.adzuna.com). Not affiliated wit
 
 ## Author
 
-Mayur - B.Sc. Statistics, Pune. [GitHub](https://github.com/Cyrus-rus) | [LinkedIn](https://www.linkedin.com/in/mayursingh05/)	
+Mayur - B.Sc. Statistics, Pune. [GitHub](https://github.com/Cyrus-rus)
