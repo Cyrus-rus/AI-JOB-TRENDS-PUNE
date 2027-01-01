@@ -24,6 +24,12 @@ load_dotenv("key.env")
 APP_ID = os.environ["ADZUNA_APP_ID"].strip()
 APP_KEY = os.environ["ADZUNA_APP_KEY"].strip()
 
+# Catch a common mistake: pasting "NAME=value" or quote marks into the secret.
+for _name, _value in (("ADZUNA_APP_ID", APP_ID), ("ADZUNA_APP_KEY", APP_KEY)):
+    if any(ch in _value for ch in ("=", " ", "'", '"', "\n", "\r")):
+        sys.exit(f"ERROR: {_name} looks malformed. It must contain only the value itself, "
+                 f"with no name, '=', spaces or quote marks.")
+
 COUNTRY = "in"          # India
 LOCATION = "Pune"       # use "" for all of India
 PAGES = 3               # 50 results per page
